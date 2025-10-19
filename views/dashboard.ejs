@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySQL Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard">
+            <h1>MySQL Admin Dashboard</h1>
+            <p>Welcome, <%= username %>!</p>
+            
+            <div class="button-grid">
+                <button class="btn btn-primary" onclick="listDatabases()">List Databases</button>
+                <button class="btn btn-primary" onclick="listUsers()">List Users</button>
+                <button class="btn btn-success" onclick="showAddDatabaseForm()">Add Database</button>
+                <button class="btn btn-success" onclick="showAddUserForm()">Add User</button>
+                <button class="btn btn-warning" onclick="showCreateTableForm()">Create Table</button>
+            </div>
+            
+            <div class="results" id="results"></div>
+            
+            <div class="form-modal" id="addDatabaseModal">
+                <div class="modal-content">
+                    <h3>Add Database</h3>
+                    <form id="addDatabaseForm">
+                        <div class="form-group">
+                            <label for="dbName">Database Name:</label>
+                            <input type="text" id="dbName" name="dbName" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Create Database</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideAddDatabaseForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="form-modal" id="addUserModal">
+                <div class="modal-content">
+                    <h3>Add User</h3>
+                    <form id="addUserForm">
+                        <div class="form-group">
+                            <label for="username">Username:</label>
+                            <input type="text" id="username" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password:</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="host">Host (optional):</label>
+                            <input type="text" id="host" name="host" placeholder="localhost">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Create User</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideAddUserForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="form-modal" id="createTableModal">
+                <div class="modal-content">
+                    <h3>Create Table</h3>
+                    <form id="createTableForm">
+                        <div class="form-group">
+                            <label for="tableDbName">Database Name:</label>
+                            <input type="text" id="tableDbName" name="dbName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tableName">Table Name:</label>
+                            <input type="text" id="tableName" name="tableName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="columns">Columns (SQL format):</label>
+                            <textarea id="columns" name="columns" rows="3" placeholder="id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100), email VARCHAR(100)" required></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Create Table</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideCreateTableForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="logout">
+                <a href="/auth/logout" class="btn btn-danger">Logout</a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/js/script.js"></script>
+</body>
+</html>
