@@ -1,14 +1,12 @@
 const mysql = require('mysql2');
 
-// Create MySQL connection
 const connection = mysql.createConnection({
     host: 'localhost',
     user: 'root',
-    password: '', // Empty password - common for local MySQL installations
-    database: 'mysql' // Connect to mysql system database initially
+    password: '', 
+    database: 'mysql' 
 });
 
-// Test the connection
 connection.connect((err) => {
     if (err) {
         console.error('Error connecting to MySQL:', err);
@@ -19,7 +17,6 @@ connection.connect((err) => {
     console.log('Connected to MySQL database successfully');
 });
 
-// Handle connection errors
 connection.on('error', (err) => {
     console.error('MySQL connection error:', err);
     if (err.code === 'PROTOCOL_CONNECTION_LOST') {
