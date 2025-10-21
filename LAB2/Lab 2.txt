@@ -1,0 +1,74 @@
+ALTER TABLE student 
+  DROP COLUMN name,
+  DROP COLUMN email,
+  DROP COLUMN address,
+  ADD COLUMN first_name VARCHAR(50) NOT NULL,
+  ADD COLUMN last_name VARCHAR(50) NOT NULL,
+  ADD COLUMN gender ENUM('male','female') NOT NULL,
+  ADD COLUMN birth_date DATE,
+  ADD COLUMN contact_info JSON;
+
+ALTER TABLE phone
+  DROP FOREIGN KEY phone_ibfk_1,
+  ADD CONSTRAINT phone_ibfk_1 FOREIGN KEY (student_id) REFERENCES student(student_id) ON DELETE CASCADE;
+
+ALTER TABLE student_subject
+  DROP FOREIGN KEY student_subject_ibfk_1,
+  DROP FOREIGN KEY student_subject_ibfk_2,
+  ADD CONSTRAINT student_subject_ibfk_1 FOREIGN KEY (student_id) REFERENCES student(student_id) ON DELETE CASCADE,
+  ADD CONSTRAINT student_subject_ibfk_2 FOREIGN KEY (subject_id) REFERENCES subject(subject_id) ON DELETE CASCADE;
+
+ALTER TABLE exam
+  DROP FOREIGN KEY exam_ibfk_1,
+  DROP FOREIGN KEY exam_ibfk_2,
+  ADD CONSTRAINT exam_ibfk_1 FOREIGN KEY (student_id) REFERENCES student(student_id) ON DELETE CASCADE,
+  ADD CONSTRAINT exam_ibfk_2 FOREIGN KEY (subject_id) REFERENCES subject(subject_id) ON DELETE CASCADE;
+
+UPDATE student SET 
+  first_name='Ahmed', last_name='Ali', gender='male', birth_date='1990-05-12',
+  contact_info=JSON_OBJECT('email','ahmed.ali@gmail.com','address','Cairo') WHERE student_id=1;
+
+UPDATE student SET 
+  first_name='Sara', last_name='Mohamed', gender='female', birth_date='1991-07-20',
+  contact_info=JSON_OBJECT('email','sara.mohamed@gmail.com','address','Alexandria') WHERE student_id=2;
+
+UPDATE student SET 
+  first_name='Omar', last_name='Hassan', gender='male', birth_date='1989-12-05',
+  contact_info=JSON_OBJECT('email','omar.hassan@gmail.com','address','Giza') WHERE student_id=3;
+
+UPDATE student SET 
+  first_name='Laila', last_name='Tamer', gender='female', birth_date='1993-03-14',
+  contact_info=JSON_OBJECT('email','laila.tamer@gmail.com','address','Tanta') WHERE student_id=4;
+
+UPDATE student SET 
+  first_name='Mostafa', last_name='Adel', gender='male', birth_date='1992-08-22',
+  contact_info=JSON_OBJECT('email','mostafa.adel@gmail.com','address','Mansoura') WHERE student_id=5;
+
+SELECT * FROM student;
+
+SELECT * FROM student WHERE gender='male';
+
+SELECT COUNT(*) AS female_count FROM student WHERE gender='female';
+
+SELECT * FROM student WHERE birth_date<'1992-10-01';
+
+SELECT * FROM student WHERE gender='male' AND birth_date<'1991-10-01';
+
+SELECT name, max_score FROM subject ORDER BY max_score DESC;
+
+SELECT name, max_score FROM subject ORDER BY max_score DESC LIMIT 1;
+
+SELECT CONCAT(first_name,' ',last_name) AS name FROM student WHERE first_name LIKE 'A%';
+
+SELECT COUNT(*) AS count_mohammed FROM student WHERE first_name='Mohammed';
+
+SELECT gender, COUNT(*) AS count_gender FROM student GROUP BY gender;
+
+SELECT first_name, COUNT(*) AS repeat_count FROM student GROUP BY first_name HAVING repeat_count>2;
+
+SELECT CONCAT(s.first_name,' ',s.last_name) AS student_name, e.score, sub.name AS subject_name
+FROM exam e
+JOIN student s ON e.student_id=s.student_id
+JOIN subject sub ON e.subject_id=sub.subject_id;
+
+DELETE FROM exam WHERE score<50;
